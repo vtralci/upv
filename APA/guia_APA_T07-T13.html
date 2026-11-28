@@ -137,7 +137,54 @@
 
 </style>
         
-        </head>
+        <style>
+/* ===== Impresión: evitar que las tablas se corten ===== */
+@media print {
+  @page { size: A4; margin: 12mm 10mm; }
+  html, body { width: auto !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Ancho: la tabla nunca se sale de la página */
+  table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto;
+    border-collapse: collapse;
+    overflow: visible !important;
+    font-size: 11px;
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+  th, td {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: manual;
+    vertical-align: top;
+    padding: 4px 6px !important;
+  }
+  td pre, td code { white-space: pre-wrap !important; word-break: break-word; }
+  td img { max-width: 100% !important; height: auto !important; }
+  .katex-display { overflow: visible !important; margin: .3em 0 !important; }
+  td .katex, th .katex { font-size: 1em; white-space: normal; }
+
+  /* Alto: ninguna fila se parte entre dos páginas */
+  tr, td, th {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  /* La cabecera se repite en cada página */
+  thead { display: table-header-group !important; }
+  tfoot { display: table-footer-group !important; }
+  thead tr { page-break-after: avoid; break-after: avoid; }
+
+  /* El título previo no se queda huérfano al final de una página */
+  h1, h2, h3, h4, h5, h6 { page-break-after: avoid; break-after: avoid; }
+  h1 + table, h2 + table, h3 + table, h4 + table, p + table { page-break-before: auto; }
+  pre, blockquote, .markdown-alert, img { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head>
         <body class="vscode-body vscode-light">
             <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
 				<h1 id="guía-de-estudio--aprendizaje-automático-apa--temas-t07t13">Guía de estudio · Aprendizaje Automático (APA) · Temas T07–T13</h1>

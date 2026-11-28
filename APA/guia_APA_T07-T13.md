@@ -1,4 +1,4 @@
-# Guía de estudio · Aprendizaje Automático (APA) · Temas T07–T13
+e# Guía de estudio · Aprendizaje Automático (APA) · Temas T07–T13
 
 Basada en las transparencias y boletines de actividades de APA 2026/27 (ETSINF, DSIC, UPV).
 

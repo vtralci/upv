@@ -1,11 +1,11 @@
 saveOutputs: false
 cells:
   - kind: 2
-    value: |-
+    value: |
       @/Users/vets/Projects/upv/login.sql
-
-      select fecha_nac
-      from ACTOR
+    languageId: oracle-sql
+  - kind: 2
+    value: ""
     languageId: oracle-sql
   - kind: 1
     value: >-
@@ -301,4 +301,213 @@ cells:
     value: |
       select count(*)
       from actor a
+    languageId: oracle-sql
+  - kind: 1
+    value: "# PRÁCTICA 2"
+    languageId: markdown
+  - kind: 1
+    value: |-
+      PARTICIPANTE (id: VARCHAR(9), nombre: VARCHAR(30), fecha_nac: date,
+      pais_nac: char(3), sexo: char(9))
+      CP{id}
+      CAj: {pais_nac} → PAIS{codpais}
+      COM: {sexo IN {masculino,femenino}}
+    languageId: markdown
+  - kind: 2
+    value: |-
+      CREATE TABLE PARTICIPANTE (
+      id VARCHAR2(9) CONSTRAINT PK_participante PRIMARY KEY,
+      nombre CHAR(30),
+      fecha_nac DATE,
+      pais_nac CHAR(3),
+      sexo CHAR(9) CONSTRAINT CK_participante_sexo CHECK (sexo IN
+      ('masculino','femenino'))
+      )
+    languageId: oracle-sql
+  - kind: 1
+    value: |
+      PAIS (codpais: char(3), nombre: VARCHAR(30))
+
+      CP: {codpais}
+
+      VNN: {nombre}
+
+      UNI: {nombre}
+    languageId: markdown
+  - kind: 2
+    value: |-
+      CREATE TABLE PAIS (
+      codpais CHAR(9) CONSTRAINT PK_pais PRIMARY KEY,
+      nombre CHAR(30)
+      )
+    languageId: oracle-sql
+  - kind: 1
+    value: |-
+      EQUIPO (codeq: char(3), codpais: char(3), ranking: integer,
+      grupo:char(1))
+
+      CP: {codeq}
+
+      VNN: {codpais}
+
+      UNI: {codpais}
+
+      UNI: {ranking}
+
+      COM: {ranking<200}
+
+      CAj: {codpais} → PAIS{codpais} Borrado RESTRICTIVO
+    languageId: markdown
+  - kind: 2
+    value: |-
+      CREATE TABLE EQUIPO (
+      codeq char(3) CONSTRAINT PK_equipo PRIMARY KEY,
+      codpais CHAR(3),
+      ranking integer CONSTRAINT CK_ranking_max CHECK (ranking < 200),
+      grupo CHAR(1)
+      )
+    languageId: oracle-sql
+  - kind: 1
+    value: |-
+      STAFF (id: VARCHAR(9), codeq: char(3), codpos: char(3))
+
+      CP: {id}
+
+      CAj: {id} → PARTICIPANTE Borrado CASCADA
+
+      Actualización CASCADA
+
+      CAj: {codeq} → EQUIPO Borrado a NULOS
+
+      Actualización CASCADA
+
+      CAj: {codpos} → POSICION Borrado A NULOS
+
+      Actualización CASCADA
+    languageId: markdown
+  - kind: 2
+    value: |-
+      CREATE TABLE STAFF(
+          id varchar(9) constraint PK_staff primary key,
+          codeq char(3),
+          codpos char(3)
+      )
+    languageId: oracle-sql
+  - kind: 1
+    value: >-
+      JUGADOR (id: VARCHAR(9), dorsal: integer, codeq: char(3),
+      altura:NUMBER(3,2), codpos: char(3))
+
+
+      CP: {id}
+
+
+      UNI: {codeq, dorsal}
+
+
+      VNN: {codeq, dorsal, codpos}
+
+
+      COM: {dorsal<100}
+
+
+      COM: {0>altura<3}
+
+
+      CAj: {id} → PARTICIPANTE Borrado CASCADA
+
+
+      Actualización CASCADA
+
+
+      CAj: {codeq} → EQUIPO Borrado RESTRICTIVO
+
+
+      Actualización CASCADA
+
+
+      CAj: {codpos} → POSICION Borrado RESTRICTIVO
+
+
+      Actualización CASCADA
+    languageId: markdown
+  - kind: 2
+    value: >
+      CREATE TABLE JUGADOR(
+          id varchar(9) constraint PK_jugador primary key,
+          dorsal char(3) constraint u_dorsal unique constraint nn_dorsal NOT NULL constraint numero_dorsal check (dorsal < 100),
+          codeq char(3) constraint uv_equipo unique constraint nn_codeq NOT NULL ,
+          altura number(3,2) constraint numero_altura check (altura < 3 and altura > 0),
+          codpos char(3) constraint nn_codpos NOT NULL
+      )
+    languageId: oracle-sql
+  - kind: 1
+    value: |
+      POSICION (codpos: char(3), desc: char(100))
+
+      CP: {codpos}
+
+      VNN: {desc}
+    languageId: markdown
+  - kind: 2
+    value: |-
+      create table POSICIÓN(
+          codpos char(3) constraint PK_codpos primary key,
+          desc char(3) constraint nn_desc not null
+          )
+    languageId: oracle-sql
+  - kind: 1
+    value: |
+      SEDE (codse: char(3), nombre: char(30), ciudad: char(30), capacidad:
+      integer)
+
+      CP: {codse}
+    languageId: markdown
+  - kind: 2
+    value: |-
+      create table SEDE (
+      )
+    languageId: oracle-sql
+  - kind: 1
+    value: |+
+      FASE (codfase: integer, descripcion: VARCHAR(150))
+      CP{codfase}
+      VNN:{descripción}
+
+    languageId: markdown
+  - kind: 2
+    value: ""
+    languageId: oracle-sql
+  - kind: 1
+    value: |-
+      CUADRO (fase: integer, local: char(3), visitante: char(3), puntvis:
+      integer, puntloc: integer, codse: char(3), fecha_hora: date)
+      CP: {fase, local, visitante}
+      UNI: {codse, fecha_hora}
+      CAj: {fase} → FASE Borrado CASCADA
+      Actualización CASCADA
+      CAj: {codse} → SEDE Borrado a NULOS
+      Actualización CASCADA
+      CAj: {local} → EQUIPO(codeq) Borrado RESTRICTIVO
+      Actualización CASCADA
+      CAj: {visitante} → EQUIPO(codeq) Borrado RESTRICTIVO
+      Actualización CASCADA
+      COM: {local<>visitante}
+    languageId: markdown
+  - kind: 2
+    value: ""
+    languageId: oracle-sql
+  - kind: 1
+    value: |-
+      Además, se definen las siguientes restricciones generales:
+      − Todo equipo debe tener al menos una persona del Staff que
+      desempeñe la posición de “Entrenador/a”
+      − Todo equipo debe tener al menos 9 jugadores registrados.
+      − Un participante puede ser miembro del staff y jugador, pero solo
+      si es del mismo equipo.
+      − Todo jugador debe ser un participante de sexo masculino, cuyo
+      país de nacimiento sea el mismo que el país del equipo.
+    languageId: markdown
+  - kind: 2
+    value: ""
     languageId: oracle-sql
