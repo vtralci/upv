@@ -1,0 +1,60 @@
+saveOutputs: false
+cells:
+  - kind: 1
+    value: "### 1. Paises:"
+    languageId: markdown
+  - kind: 2
+    value: |
+      INSERT INTO PAIS (codpais, nombre) values ('ESP', 'España');
+      INSERT INTO PAIS (codpais, nombre) values ('USA', 'Estados Unidos');
+    languageId: oracle-sql
+  - kind: 2
+    value: >
+      INSERT INTO EQUIPO (codeq, codpais, ranking, grupo) values ('ESP', 'ESP',
+      4, 'A');
+
+      INSERT INTO EQUIPO (codeq, codpais, ranking, grupo) values ('USA', 'USA',
+      2, 'A');
+    languageId: oracle-sql
+  - kind: 2
+    value: >
+      INSERT INTO POSICION (codpos, descripcion) values ('ENT', 'Entrenador/a');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('AEN', 'Segundo
+      entrenador/a (ayudante)');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('FIS',
+      'Fisioterapeuta');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('BAS', 'Base');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('ESC', 'Escolta');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('ALE', 'Alero');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('APV', 'Ala-pivot');
+
+      INSERT INTO POSICION (codpos, descripcion) values ('PIV', 'Pivot');
+    languageId: oracle-sql
+  - kind: 2
+    value: >
+      INSERT INTO SEDE (codse, nombre, ciudad, capacidad) values ('PAB',
+      'Pabellón Fuente de San Luis', 'Valencia', '9500');
+    languageId: oracle-sql
+  - kind: 2
+    value: |
+      INSERT INTO FASE (codfase, descripcion) values (1, 'Fase de grups');
+    languageId: oracle-sql
+  - kind: 2
+    value: >
+      INSERT INTO SEDE (codse, nombre, ciudad, capacidad) values ('PAB',
+      'Pabellón Fuente de San Luis', 'Valencia', '9500');
+    languageId: oracle-sql
+  - kind: 2
+    value: |-
+      SELECT e.codeq 
+      FROM   EQUIPO e 
+      WHERE  NOT EXISTS (SELECT * 
+                         FROM   STAFF s 
+                         WHERE  s.codeq = e.codeq AND s.codpos = 'ENT');
+    languageId: oracle-sql
